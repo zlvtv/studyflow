@@ -79,6 +79,7 @@ button svg {
   font-size: 24px;
   letter-spacing: -1px;
   padding-left: 7px;
+  margin-bottom: 36px;
 }
 .brand > span:last-child {
   color: var(--accent);
@@ -94,37 +95,7 @@ button svg {
   place-items: center;
   box-shadow: 0 5px 12px #7660c725;
 }
-.workspace {
-  margin: 37px 1px 29px;
-  padding: 13px 10px;
-  background: #f7f7fb;
-  border: 1px solid #eeeef5;
-  border-radius: 10px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-.workspace-icon {
-  width: 33px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  background: #ebe6fa;
-  color: var(--accent);
-  border-radius: 8px;
-}
-.workspace strong,
-.profile strong {
-  font-size: 12px;
-  font-weight: 600;
-  display: block;
-  margin-bottom: 5px;
-}
-.workspace span,
-.profile span {
-  font-size: 10px;
-  color: var(--muted);
-}
+
 .nav-label {
   color: #a1a1af;
   font-size: 9px;
@@ -235,58 +206,7 @@ button svg {
   line-height: 1.7;
   padding: 0 13px;
 }
-.sidebar-note {
-  margin: 34px 3px 25px;
-  padding: 19px 15px 14px;
-  border-radius: 12px;
-  background: #f4f1fa;
-  position: relative;
-}
-.sidebar-note strong {
-  font-size: 12px;
-  font-weight: 600;
-  display: block;
-  margin-top: 10px;
-}
-.sidebar-note p {
-  font-size: 12px;
-  color: #756a87;
-  line-height: 1.6;
-  margin: 8px 0 0;
-  overflow-wrap: anywhere;
-}
-.profile {
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  margin-top: auto;
-}
-.avatar {
-  height: 33px;
-  width: 33px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #ebe3d8;
-  color: #98816b;
-  font-size: 13px;
-  font-weight: 500;
-}
-.profile strong {
-  font-size: 10px;
-}
-.profile span {
-  font-size: 9px;
-}
-.online-dot {
-  margin-left: auto;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #9ac6ad;
-}
+
 .main-area {
   flex: 1;
   min-width: 0;
@@ -333,13 +253,7 @@ main {
   margin-bottom: 31px;
   gap: 20px;
 }
-.eyebrow {
-  font-size: 8px;
-  letter-spacing: 1.8px;
-  color: #a19bb3;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
+
 h1 {
   font-size: 29px;
   letter-spacing: -1.1px;
@@ -347,12 +261,7 @@ h1 {
   font-weight: 650;
   line-height: 1.25;
 }
-.page-heading p {
-  font-size: 12px;
-  color: #9293a1;
-  margin: 0;
-  line-height: 1.7;
-}
+
 .button {
   padding: 12px 18px;
   border: 1px solid transparent;
@@ -519,11 +428,7 @@ h1 {
   background: #f4f1fa;
   border-radius: 5px;
 }
-.panel-heading p {
-  font-size: 10px;
-  color: #a4a3b0;
-  margin: 0;
-}
+
 .search {
   display: flex;
   align-items: center;
@@ -797,25 +702,14 @@ h1 {
 .panel-footer {
   padding: 15px 23px;
   border-top: 1px solid #f0eef5;
-  color: #b7b2c3;
-  font-size: 8px;
+  color: #756d84;
+  font-size: 11px;
+  align-items: center;
   display: flex;
   justify-content: space-between;
   gap: 10px;
 }
-.page-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 8px;
-  color: #bbb5c9;
-  margin-top: 25px;
-}
-.page-footer > span:first-child {
-  font-weight: 600;
-  color: #a69bbd;
-}
+
 .empty-state {
   padding: 55px 20px;
   text-align: center;
@@ -884,12 +778,7 @@ dialog::backdrop {
   font-weight: 600;
   margin: 0;
 }
-.modal-intro {
-  font-size: 11px;
-  color: #a59bac;
-  line-height: 1.8;
-  margin: 13px 0 23px;
-}
+
 form > label,
 .form-row > label {
   display: flex;
@@ -1064,16 +953,7 @@ form textarea {
     height: 30px;
     margin-right: 7px;
   }
-  .workspace {
-    padding: 10px 6px;
-    gap: 7px;
-  }
-  .workspace strong {
-    font-size: 10px;
-  }
-  .workspace span {
-    font-size: 8px;
-  }
+
   .main-nav button {
     font-size: 10px;
     gap: 9px;
@@ -1082,21 +962,14 @@ form textarea {
   .subject-nav button {
     font-size: 10px;
   }
-  .sidebar-note {
-    padding: 13px;
-  }
-  .profile strong {
-    font-size: 9px;
-  }
+
   main {
     padding: 28px 20px 18px;
   }
   h1 {
     font-size: 25px;
   }
-  .page-heading p {
-    font-size: 10px;
-  }
+
   .stats {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1150,9 +1023,7 @@ form textarea {
   .panel-heading {
     padding: 20px 18px;
   }
-  .panel-heading p {
-    font-size: 9px;
-  }
+
   .search {
     max-width: 170px;
   }
@@ -1179,13 +1050,11 @@ form textarea {
   }
   .brand {
     font-size: 23px;
+    margin-bottom: 0;
   }
-  .workspace,
   .nav-label,
   .subject-heading,
-  .subject-nav,
-  .sidebar-note,
-  .profile {
+  .subject-nav {
     display: none;
   }
   .main-nav {
@@ -1215,10 +1084,7 @@ form textarea {
   main {
     padding: 29px 16px 18px;
   }
-  .eyebrow {
-    font-size: 7px;
-    letter-spacing: 1.2px;
-  }
+
   h1 {
     font-size: 26px;
     letter-spacing: -0.8px;
@@ -1229,9 +1095,7 @@ form textarea {
     gap: 16px;
     margin-bottom: 24px;
   }
-  .page-heading p {
-    font-size: 11px;
-  }
+
   .add-task {
     margin: 0;
     padding: 10px 15px;
@@ -1331,17 +1195,12 @@ form textarea {
     font-size: 9px;
     max-width: 160px;
   }
-  .panel-footer > span:first-child {
-    max-width: 220px;
-    line-height: 1.7;
-  }
+
   .panel-footer {
-    font-size: 7px;
+    font-size: 10px;
     align-items: center;
   }
-  .page-footer {
-    font-size: 7px;
-  }
+
   .error-banner {
     display: block;
   }
@@ -1373,11 +1232,14 @@ form textarea {
   flex-shrink: 0;
 }
 
-.sidebar-note small {
-  display: block;
-  margin-top: 10px;
-  color: #81778e;
-  font-size: 10px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
+.reset-filters {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  padding: 4px 0;
+  font: inherit;
+  cursor: pointer;
+}
+.reset-filters:hover {
+  text-decoration: underline;
 }

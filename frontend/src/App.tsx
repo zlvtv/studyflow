@@ -12,19 +12,20 @@ const nav: { view: View; name: string; icon: string }[] = [
   { view: 'week', name: 'Ближайшие 7 дней', icon: 'clock' },
   { view: 'overdue', name: 'Просроченные', icon: 'alert' },
 ];
+const defaultFilters: Filters = {
+  view: 'all',
+  subject: '',
+  status: '',
+  search: '',
+  sort: 'date',
+};
 
 export default function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [actionError, setActionError] = useState('');
-  const [filters, setFilters] = useState<Filters>({
-    view: 'all',
-    subject: '',
-    status: '',
-    search: '',
-    sort: 'date',
-  });
+  const [filters, setFilters] = useState<Filters>(defaultFilters);
   const [form, setForm] = useState<{ task: Task | null } | null>(null);
   const [deleting, setDeleting] = useState<Task | null>(null);
   const [pending, setPending] = useState<number | null>(null);
@@ -67,9 +68,9 @@ export default function App() {
   );
   const visible = filterTasks(tasks, filters, now);
   const overdue = tasks.filter((t) => isOverdue(t, today)).length;
-  const nextTask = tasks
-    .filter((task) => task.status !== 'done')
-    .sort((a, b) => a.due_date.localeCompare(b.due_date) || a.id - b.id)[0];
+  const hasFilters = Boolean(
+    filters.subject || filters.status || filters.search || filters.view !== 'all',
+  );
   const done = tasks.filter((t) => t.status === 'done').length;
   const progress = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
   function filter<K extends keyof Filters>(key: K, value: Filters[K]) {
@@ -124,22 +125,20 @@ export default function App() {
           </span>
           Study<span>Flow</span>
         </a>
-        <div className="workspace">
-          <div className="workspace-icon">
-            <Icon name="book" />
-          </div>
-          <div>
-            <strong>Моё обучение</strong>
-            <span>Личное пространство</span>
-          </div>
-        </div>
         <p className="nav-label">ПЛАНИРОВАНИЕ</p>
         <nav className="main-nav" aria-label="Планирование">
           {nav.map((item) => (
             <button
               key={item.view}
               className={filters.view === item.view && !filters.subject ? 'active' : ''}
-              onClick={() => setFilters((prev) => ({ ...prev, view: item.view, subject: '' }))}
+              aria-pressed={filters.view === item.view && !filters.subject}
+              onClick={() =>
+                setFilters((prev) => ({
+                  ...prev,
+                  view: item.view,
+                  subject: '',
+                }))
+              }
             >
               <Icon name={item.icon} />
               <span>{item.name}</span>
@@ -161,6 +160,7 @@ export default function App() {
               <button
                 key={subject}
                 className={filters.subject === subject ? 'active' : ''}
+                aria-pressed={filters.subject === subject}
                 onClick={() => setFilters((prev) => ({ ...prev, subject, view: 'all' }))}
               >
                 <span className={`subject-dot dot-${i % 5}`} />
@@ -172,38 +172,11 @@ export default function App() {
             ))
           )}
         </nav>
-        <section className="sidebar-note" aria-label="Ближайший срок">
-          <Icon name={nextTask && isOverdue(nextTask, today) ? 'alert' : 'calendar'} />
-          <strong>
-            {nextTask
-              ? isOverdue(nextTask, today)
-                ? 'Срок уже прошёл'
-                : 'Ближайшая сдача'
-              : 'Нет незавершённых задач'}
-          </strong>
-          <p>{nextTask ? nextTask.title : 'Новые задания появятся здесь после добавления.'}</p>
-          {nextTask && (
-            <small>
-              {nextTask.subject} ·{' '}
-              {new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'long' }).format(
-                new Date(`${nextTask.due_date}T12:00:00`),
-              )}
-            </small>
-          )}
-        </section>
-        <div className="profile">
-          <div className="avatar">Я</div>
-          <div>
-            <strong>Мой учебный план</strong>
-            <span>Предметы и сроки сдачи</span>
-          </div>
-          <span className="online-dot" />
-        </div>
       </aside>
       <div className="main-area">
         <header className="topbar">
           <div className="breadcrumb">
-            Моё обучение <span>/</span>
+            StudyFlow <span>/</span>
             <strong>{filters.subject || nav.find((n) => n.view === filters.view)?.name}</strong>
           </div>
           <div className="top-date">
@@ -218,14 +191,12 @@ export default function App() {
         <main>
           <section className="page-heading">
             <div>
-              <div className="eyebrow">УЧЕБНЫЙ ПЛАН</div>
               <h1>
                 {filters.subject ||
                   (filters.view === 'all'
                     ? 'Учебные задачи'
                     : nav.find((n) => n.view === filters.view)?.name)}
               </h1>
-              <p>Лабораторные, практические и подготовка к занятиям.</p>
             </div>
             <button
               className="button primary add-task"
@@ -277,7 +248,12 @@ export default function App() {
             <button
               className={`stat overdue-stat ${overdue ? 'has-overdue' : ''}`}
               onClick={() =>
-                setFilters((prev) => ({ ...prev, view: 'overdue', status: '', subject: '' }))
+                setFilters((prev) => ({
+                  ...prev,
+                  view: 'overdue',
+                  status: '',
+                  subject: '',
+                }))
               }
             >
               <div className="stat-top">
@@ -296,13 +272,8 @@ export default function App() {
             <div className="panel-heading">
               <div>
                 <h2>
-                  Мои задачи <span>{visible.length}</span>
+                  Задачи <span>{visible.length}</span>
                 </h2>
-                <p>
-                  {filters.view === 'week'
-                    ? 'Сегодня и ближайшие шесть дней'
-                    : 'Нажми на название задания, чтобы изменить его.'}
-                </p>
               </div>
               <label className="search">
                 <Icon name="search" size={18} />
@@ -386,11 +357,11 @@ export default function App() {
                 <div className="empty-icon">
                   <Icon name="book" size={30} />
                 </div>
-                <h3>{tasks.length ? 'Здесь пока нет задач' : 'Пока нет заданий'}</h3>
+                <h3>{tasks.length ? 'Задачи не найдены' : 'Пока нет заданий'}</h3>
                 <p>
                   {tasks.length
-                    ? 'Попробуй изменить фильтры или добавить новую задачу.'
-                    : 'Укажи предмет, название работы и срок сдачи.'}
+                    ? 'Ни одно задание не соответствует выбранным фильтрам.'
+                    : 'Добавьте первое задание.'}
                 </p>
                 <button className="button secondary" onClick={() => setForm({ task: null })}>
                   <Icon name="plus" size={17} />
@@ -424,15 +395,16 @@ export default function App() {
               </div>
             )}
             <div className="panel-footer">
-              <span>Выполненную задачу можно вернуть в работу.</span>
               <span>
-                {visible.length} из {tasks.length}
+                Показано {visible.length} из {tasks.length}
               </span>
+              {hasFilters && (
+                <button className="reset-filters" onClick={() => setFilters(defaultFilters)}>
+                  Сбросить фильтры
+                </button>
+              )}
             </div>
           </section>
-          <footer className="page-footer">
-            <span>StudyFlow</span>Учебный планировщик
-          </footer>
         </main>
       </div>
       {form && (
@@ -471,7 +443,7 @@ export default function App() {
               disabled={pending !== null}
               onClick={() => void remove()}
             >
-              {pending !== null ? 'Удаляем…' : 'Удалить задачу'}
+              {pending !== null ? 'Удаление…' : 'Удалить задачу'}
             </button>
           </div>
         </Modal>

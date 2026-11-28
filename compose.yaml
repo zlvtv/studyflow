@@ -1,4 +1,4 @@
-name: studyflow-course
+name: studyflow
 services:
   db:
     image: postgres:16-alpine
@@ -15,7 +15,7 @@ services:
       retries: 15
     restart: unless-stopped
   backend:
-    image: ${IMAGE_PREFIX:-studyflow-course}/backend:${APP_TAG:-dev}
+    image: ${IMAGE_PREFIX:-studyflow}/backend:${APP_TAG:-dev}
     pull_policy: never
     build:
       context: ./backend
@@ -32,7 +32,7 @@ services:
     restart: unless-stopped
     init: true
   frontend:
-    image: ${IMAGE_PREFIX:-studyflow-course}/frontend:${APP_TAG:-dev}
+    image: ${IMAGE_PREFIX:-studyflow}/frontend:${APP_TAG:-dev}
     pull_policy: never
     build:
       context: .

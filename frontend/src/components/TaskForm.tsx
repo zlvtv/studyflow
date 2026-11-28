@@ -69,9 +69,6 @@ export default function TaskForm({
         if (!busy) onClose();
       }}
     >
-      <p className="modal-intro">
-        Название, предмет и срок обязательны. К заданию можно добавить заметку.
-      </p>
       <form onSubmit={submit}>
         <label>
           Название задачи
@@ -155,7 +152,7 @@ export default function TaskForm({
             Отмена
           </button>
           <button className="button primary" disabled={busy}>
-            {busy ? 'Сохраняем…' : 'Сохранить задачу'}
+            {busy ? 'Сохранение…' : 'Сохранить задачу'}
           </button>
         </div>
       </form>
